@@ -150,3 +150,8 @@ SWAGGER_SETTINGS = {
     'JSON_EDITOR': True,
     'DEFAULT_AUTO_SCHEMA_CLASS': 'drf_yasg.inspectors.SwaggerAutoSchema',
 }
+
+import os, dj_database_url
+_db_url = os.environ.get('DATABASE_URL')
+if _db_url:
+    DATABASES['default'] = dj_database_url.parse(_db_url, conn_max_age=600)
